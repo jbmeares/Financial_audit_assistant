@@ -22,6 +22,7 @@ Each layer reads only from the layers above it, so a bad night of Era data can b
 - **`era_accounts`**, **`era_recurring`**: Era's records, kept as the full JSON Era sent. The recurring list is replaced whole on each pull.
 - **`era_transactions`**: one row per Era transaction id, with the full JSON plus `amount` (negative is money out), `occurred_on`, `pending` and `merchant`. When Era stops returning a transaction, `removed_at` is set. Nothing is deleted.
 - **`era_balances`**: a new row each pull (`current`, `available`, `as_of`), so history is kept.
+- **`era_balance_history`**: the last balance Era recorded for an account in each month before the nightly pull began (Jun to Oct 2026), loaded once from Era's balance series. Recorded balances only: a month with no new reading is left out, and nothing is estimated.
 
 The pull writes only through functions in `raw`: `start_pull` (takes the lock; a run stuck for 30 minutes is closed as failed), `ingest_accounts`, `ingest_balances`, `ingest_transactions` (upserts by Era id and counts new, changed and unchanged; an account Era didn't list gets a stub row with `{"unlisted": true}`), `mark_removed`, `replace_recurring` and `finish_pull` (merges its counts and error with anything the calc refresh wrote). `next_full_month` says which month the history load does next, and `is_midnight_eastern` decides which of the two nightly schedule times runs. The function is described in `infra/functions/era-pull/README.md`.
 
@@ -99,6 +100,7 @@ Rebuilt by `refresh_all()` after every pull and every named action. Never edited
 - **`paycheck_plan(today, days)`** (a function): each pay date from the current one through the next 45 days, with what it funds (per-paycheck transfers, bills and budget lines) and what's left of the check.
 - **`payday_plan(today)`** (a function): one plan for the paycheck on today or the next pay date, through the day before the following income: incomes and transfers that day, every unpaid bill from a checking or savings account due through the stretch (late and past-due first) with the paying account's running balance if all are paid on payday, the paycheck budget set-asides, and what's left per account. The briefing shows it as the `payday_plan` item from two days before a pay date.
 - **`debt_payoff_plan(today, extra)`** (a function): each debt in plan order, with its payoff month and interest when minimums plus the extra debt line roll from one debt to the next.
+- **`balance_history`** (a view): one row per account per day that has a real balance, for charts over time: a balance a person stated, else the nightly pull's last read that day (New York time), else Era's month-end history (`raw.era_balance_history`, dated the month's last day). `source` says which. Days with no reading are left out, so a chart steps from one reading to the next. Card and loan balances are amounts owed.
 - **`refresh_runs`**: every refresh, and whether it worked. A failed one keeps the previous numbers.
 
 `what_if(changes)` is a read-only function on top of these.
