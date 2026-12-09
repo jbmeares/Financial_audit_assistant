@@ -23,7 +23,7 @@ From James's interview on 2026-11-11.
 - **The 401k is left to wealth management**, so it isn't tracked here. It's not off limits: weigh every option, 401k included, for the best judgment call.
 - He's keeping contributions going. Lincoln matches 6%. He contributes 8%, rising 1% each year up to a set cap, so 9% next year.
 - His yearly raise has usually been more than 1%, so each step-up has been a wash on take-home pay so far.
-- There is a loan against the 401k, taken to help with the office build. It comes out of his pay automatically, so it isn't tracked here either.
+- There is a loan against the 401k, taken to help with the office build. It comes out of each Lincoln paycheck before the deposit, so it's never a bill. It's tracked as a debt (`james-401k-loan` in `ref.debts`) so the check-ins know about it, outside the payoff plan (James, 2026-12-03). Its interest goes back into his own 401k, which is why he chose the higher rate. Leaving Lincoln would make it due.
 
 ## How to know it's working
 
