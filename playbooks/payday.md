@@ -22,6 +22,20 @@ On a Lincoln payday, say once that Food, Fuel and fun money start fresh (budget 
 
 After the plan, if the briefing has a `sort_questions` item, go through those guesses the same way as at the weekly check-in, one merchant at a time, and save each answer with `sort_spending` ([rule 25](../constitution.md)). Keep it after the plan, never mixed into it.
 
+## January 15, 2027: sweep what's left to savings
+
+James wants money that isn't accounted for moved out of Joint that day (2026-12-31, [why](../strategy/budget.md)). After the plan, say one amount to move from Joint to savings, worked out with `query` ([rule 2](../constitution.md)). It's Joint's balance after the day's money in and transfers, less:
+
+- the new Food and Fuel amounts (`set_asides`);
+- what Shopping, Animals and Kids still have left this month (`calc.budget_status()`);
+- any bill still to come out of Joint before the next income, and Joint's overdraft buffer.
+
+If that comes to zero or less, say there's nothing to move. Leave Bill Pay alone: what's there is for bills and its cushion, and it also holds the CareCredit promo money moved there on December 31 until that's paid. Home and doctor money is already in savings.
+
+James does the move himself. He hasn't said what swept money is for, so ask him that day. He only named the 15th; until he says it's every payday, don't do this on other paydays.
+
+## After the plan
+
 While the plan is in the briefing, the "due before the next income" line is folded into it. Don't repeat those bills elsewhere in the reply.
 
 ## Avoid
