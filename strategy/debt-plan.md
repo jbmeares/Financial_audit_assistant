@@ -14,7 +14,7 @@ James's order, from his interview on 2026-11-11. Balances, APRs, minimums and pr
 
 The 401k loan is not in this plan. It's deducted from pay automatically. It's listed as a debt outside the plan so the check-ins can see it ([goals.md](goals.md)).
 
-**The loan from Katelyn's mom** sits outside the avalanche. It has no interest and no schedule, but James plans to pay it off with the tax refund or bonus in early 2027 (said 2026-11-11). "I hate owing people money."
+**The loan from Katelyn's mom is paid off** (James, 2026-12-31: "yay!"). It covered the window repair ([2026 Q3](../life/2026-q3.md)). It had no interest and no schedule, so it sat outside the avalanche, and paying it off frees no monthly payment. James had planned to clear it with the early 2027 tax refund or bonus, so those are now free for the choice under [Windfalls](#windfalls). "I hate owing people money."
 
 The plan as it stands, with a payoff month for each debt, is `query` on `calc.debt_payoff_plan()` ([how it's worked out](../data/calculations.md)).
 
