@@ -152,7 +152,7 @@ The debt plan as it stands ([debt-plan.md](../strategy/debt-plan.md)), worked ou
   3. What's left goes to the first unpaid debt in plan order, then the next.
   Each payment comes off the debt's soonest-ending promo part first *(assumption, so the plan clears each deadline in turn)*.
 - **Each row** gives the payoff month, months to payoff, and total interest until then. `is_target` marks the current target. `promo_end_on` is the next active promo's end. `promo_at_risk` means some promo part is still owed at the end of its month (or, for a promo ending this month, is owed now).
-- **Listed but given no money**, with a note: a debt marked outside the plan (`ref.debts.in_payoff_plan` false, such as the loan from Katelyn's mom), a debt with no balance on file (never guessed), and a debt with nothing owed. Other notes: a stale balance, a $0 minimum, and a payoff past 50 years (reported as no date).
+- **Listed but given no money**, with a note: a debt marked outside the plan (`ref.debts.in_payoff_plan` false, such as the 401(k) loan), a debt with no balance on file (never guessed), and a debt with nothing owed. Other notes: a stale balance, a $0 minimum, and a payoff past 50 years (reported as no date).
 - **What it doesn't know.** A payment above the minimum counts only through `payment_bill_key`. It doesn't check the cash floor. Payoff dates are estimates.
 
 ## Who can run what
